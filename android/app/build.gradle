@@ -1,7 +1,14 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
-apply plugin: "com.google.gms.google-services"
+def hasGoogleServicesFile = file("${rootDir}/app/google-services.json").exists() ||
+        file("${rootDir}/app/src/google-services.json").exists() ||
+        file("${rootDir}/app/src/debug/google-services.json").exists() ||
+        file("${rootDir}/app/src/release/google-services.json").exists()
+
+if (hasGoogleServicesFile) {
+    apply plugin: "com.google.gms.google-services"
+}
 
 react {
     // Additional React Native Gradle configuration lives here if needed.
